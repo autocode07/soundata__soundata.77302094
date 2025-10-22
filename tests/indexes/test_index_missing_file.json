@@ -1,0 +1,17 @@
+{ "version": null,
+  "clips": {
+    "test_missing": {
+      "audio": [
+        "test_missing.wav",
+        "3f77d0d69dc41b3696f074ad6bf2852f"
+      ]
+    },
+    "test": {
+      "audio": [
+        "test.wav",
+        "623560248732df138674f7afe337cd84"
+      ]
+    }
+  },
+  "metadata": null
+}
