@@ -123,6 +123,15 @@ def validate_array_like(
 
 
 def validate_lengths_equal(array_list):
+    if len(array_list) == 1:
+        return
+
+    for att1, att2 in zip(array_list[:1], array_list[1:]):
+        if att1 is None or att2 is None:
+            continue
+
+        if not len(att1) == len(att2):
+            raise ValueError("Arrays have unequal length")
     """Validate that arrays in list are equal in length
 
     Some arrays may be None, and the validation for these are skipped.
@@ -134,15 +143,6 @@ def validate_lengths_equal(array_list):
         ValueError: if arrays are not equal in length
 
     """
-    if len(array_list) == 1:
-        return
-
-    for att1, att2 in zip(array_list[:1], array_list[1:]):
-        if att1 is None or att2 is None:
-            continue
-
-        if not len(att1) == len(att2):
-            raise ValueError("Arrays have unequal length")
 
 
 def validate_confidence(confidence):
