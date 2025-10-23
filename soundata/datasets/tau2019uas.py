@@ -494,26 +494,12 @@ class Clip(core.Clip):
 
     """
 
-    def __init__(
-        self,
-        clip_id,
-        data_home,
-        dataset_name,
-        index,
-        metadata,
-    ):
-        super().__init__(
-            clip_id,
-            data_home,
-            dataset_name,
-            index,
-            metadata,
-        )
-
-        self.audio_path = self.get_path("audio")
+    def __init__(self, clip_id, data_home, dataset_name, index, metadata):
+        """TODO: Implement this function"""
+        pass
 
     @property
-    def audio(self) -> Optional[Tuple[np.ndarray, float]]:
+    def audio(self) ->Optional[Tuple[np.ndarray, float]]:
         """The clip's audio
 
         Returns:
@@ -521,27 +507,28 @@ class Clip(core.Clip):
             * float - sample rate
 
         """
-        return load_audio(self.audio_path)
+        """TODO: Implement this function"""
+        pass
 
     @property
     def split(self):
-        return self._clip_metadata.get("split")
+        """TODO: Implement this function"""
+        pass
 
     @property
     def tags(self):
-        scene_label = self._clip_metadata.get("scene_label")
-        if scene_label is None:
-            return None
-        else:
-            return annotations.Tags([scene_label], np.array([1.0]))
+        """TODO: Implement this function"""
+        pass
 
     @property
     def city(self):
-        return self._clip_metadata.get("city")
+        """TODO: Implement this function"""
+        pass
 
     @property
     def identifier(self):
-        return self._clip_metadata.get("identifier")
+        """TODO: Implement this function"""
+        pass
 
     def to_jams(self):
         """Get the clip's data in jams format
@@ -550,9 +537,8 @@ class Clip(core.Clip):
             jams.JAMS: the clip's data in jams format
 
         """
-        return jams_utils.jams_converter(
-            audio_path=self.audio_path, tags=self.tags, metadata=self._clip_metadata
-        )
+        """TODO: Implement this function"""
+        pass
 
 
 @io.coerce_to_bytes_io
@@ -595,71 +581,5 @@ class Dataset(core.Dataset):
 
     @core.cached_property
     def _metadata(self):
-
-        metadata_path = os.path.join(
-            self.data_home, "TAU-urban-acoustic-scenes-2019-development", "meta.csv"
-        )
-
-        splits = [
-            "development.train",
-            "development.evaluate",
-            "development.test",
-            "evaluation",
-            "leaderboard",
-        ]
-
-        metadata_index = {}
-
-        with open(metadata_path) as csv_file:
-            csv_reader = csv.reader(csv_file, delimiter="\t")
-            next(csv_reader)
-            for row in csv_reader:
-                file_name = os.path.basename(row[0])
-                clip_id = "{}/{}".format(
-                    "development", os.path.basename(file_name).replace(".wav", "")
-                )
-                scene_label = row[1]
-                identifier = row[2]
-                city = identifier.split("-")[0]
-                metadata_index[clip_id] = {
-                    "scene_label": scene_label,
-                    "city": city,
-                    "identifier": identifier,
-                }
-
-        for split in splits:
-            subset = split.split(".")[0]
-            evaluation_setup_path = (
-                "TAU-urban-acoustic-scenes-2019-{}/evaluation_setup".format(subset)
-            )
-            if subset == "development":
-                fold = split.split(".")[1]
-                evaluation_setup_file = os.path.join(
-                    self.data_home,
-                    evaluation_setup_path,
-                    "fold1_{}.csv".format(fold),
-                )
-            else:
-                evaluation_setup_file = os.path.join(
-                    self.data_home, evaluation_setup_path, "test.csv"
-                )
-
-            with open(evaluation_setup_file) as csv_file:
-                csv_reader = csv.reader(csv_file, delimiter="\t")
-                next(csv_reader)
-                for row in csv_reader:
-                    file_name = os.path.basename(row[0])
-                    clip_id = "{}/{}".format(
-                        subset, os.path.basename(file_name).replace(".wav", "")
-                    )
-
-                    if subset != "development":
-                        metadata_index[clip_id] = {
-                            "scene_label": None,
-                            "city": None,
-                            "identifier": None,
-                        }
-
-                    metadata_index[clip_id]["split"] = split
-
-        return metadata_index
+        """TODO: Implement this function"""
+        pass

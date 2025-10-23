@@ -264,28 +264,12 @@ class Clip(core.Clip):
 
     """
 
-    def __init__(
-        self,
-        clip_id,
-        data_home,
-        dataset_name,
-        index,
-        metadata,
-    ):
-        super().__init__(
-            clip_id,
-            data_home,
-            dataset_name,
-            index,
-            metadata,
-        )
-
-        self.audio_path = self.get_path("audio")
-        self.annotations_path = self.get_path("annotations")
-        self.non_verified_annotations_path = self.get_path("non_verified_annotations")
+    def __init__(self, clip_id, data_home, dataset_name, index, metadata):
+        """TODO: Implement this function"""
+        pass
 
     @property
-    def audio(self) -> Optional[Tuple[np.ndarray, float]]:
+    def audio(self) ->Optional[Tuple[np.ndarray, float]]:
         """The clip's audio
 
         Returns:
@@ -293,19 +277,23 @@ class Clip(core.Clip):
             * float - sample rate
 
         """
-        return load_audio(self.audio_path)
+        """TODO: Implement this function"""
+        pass
 
     @property
     def split(self):
-        return self._clip_metadata.get("split")
+        """TODO: Implement this function"""
+        pass
 
     @core.cached_property
-    def events(self) -> Optional[annotations.Events]:
-        return load_events(self.annotations_path)
+    def events(self) ->Optional[annotations.Events]:
+        """TODO: Implement this function"""
+        pass
 
     @core.cached_property
-    def non_verified_events(self) -> Optional[annotations.Events]:
-        return load_events(self.non_verified_annotations_path)
+    def non_verified_events(self) ->Optional[annotations.Events]:
+        """TODO: Implement this function"""
+        pass
 
     def to_jams(self):
         """Get the clip's data in jams format
@@ -314,11 +302,8 @@ class Clip(core.Clip):
             jams.JAMS: the clip's data in jams format
 
         """
-        return jams_utils.jams_converter(
-            audio_path=self.audio_path,
-            events=self.events,
-            metadata=self._clip_metadata,
-        )
+        """TODO: Implement this function"""
+        pass
 
 
 @io.coerce_to_bytes_io

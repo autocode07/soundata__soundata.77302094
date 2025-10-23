@@ -223,7 +223,8 @@ class Clip(core.Clip):
 
     @property
     def freesound_start_time(self):
-        return self._clip_metadata.get("freesound_start_time")
+        """TODO: Implement this function"""
+        pass
 
     @property
     def freesound_end_time(self):
@@ -243,7 +244,8 @@ class Clip(core.Clip):
 
     @property
     def class_label(self):
-        return self._clip_metadata.get("class_label")
+        """TODO: Implement this function"""
+        pass
 
     @property
     def tags(self):

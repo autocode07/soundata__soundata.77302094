@@ -172,7 +172,8 @@ class Clip(core.Clip):
 
     @property
     def tags(self):
-        return annotations.Tags([self._clip_metadata.get("category")], np.array([1.0]))
+        """TODO: Implement this function"""
+        pass
 
     def to_jams(self):
         """Get the clip's data in jams format

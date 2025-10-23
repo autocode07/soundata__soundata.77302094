@@ -209,20 +209,5 @@ def validate_intervals(intervals):
         or if end times are smaller than start times.
 
     """
-    if intervals is None:
-        return
-
-    # validate that intervals have the correct shape
-    interval_shape = np.shape(intervals)
-    if len(interval_shape) != 2 or interval_shape[1] != 2:
-        raise ValueError(
-            f"Intervals should be arrays with two columns, but array has {interval_shape}"
-        )
-
-    # validate that time stamps are all positive numbers
-    if (intervals < 0).any():
-        raise ValueError(f"Interval values should be nonnegative numbers")
-
-    # validate that end times are bigger than start times
-    elif (intervals[:, 1] - intervals[:, 0] < 0).any():
-        raise ValueError(f"Interval start times must be smaller than end times")
+    """TODO: Implement this function"""
+    pass

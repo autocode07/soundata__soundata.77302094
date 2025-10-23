@@ -95,18 +95,9 @@ class Dataset(object):
 
     """
 
-    def __init__(
-        self,
-        data_home=None,
-        name=None,
-        clip_class=None,
-        clipgroup_class=None,
-        bibtex=None,
-        remotes=None,
-        download_info=None,
-        license_info=None,
-        custom_index_path=None,
-    ):
+    def __init__(self, data_home=None, name=None, clip_class=None,
+        clipgroup_class=None, bibtex=None, remotes=None, download_info=None,
+        license_info=None, custom_index_path=None):
         """Dataset init method
 
         Args:
@@ -121,63 +112,22 @@ class Dataset(object):
             custom_index_path (str or None): overwrites the default index path for remote indexes
 
         """
-        self.name = name
-        self.data_home = self.default_path if data_home is None else data_home
-        if custom_index_path:
-            self.index_path = os.path.join(self.data_home, custom_index_path)
-            self.remote_index = True
-        else:
-            self.index_path = os.path.join(
-                os.path.dirname(os.path.realpath(__file__)),
-                "datasets/indexes",
-                "{}_index.json".format(self.name),
-            )
-            self.remote_index = False
-        self._clip_class = clip_class
-        self._clipgroup_class = clipgroup_class
-        self.bibtex = bibtex
-        self.remotes = remotes
-        self._download_info = download_info
-        self._license_info = license_info
-        self.readme = "{}#module-soundata.datasets.{}".format(DOCS_URL, self.name)
-
-        # this is a hack to be able to have dataset-specific docstrings
-        self.clip = lambda clip_id: self._clip(clip_id)
-        self.clip.__doc__ = self._clip_class.__doc__  # set the docstring
-        self.clipgroup = lambda clipgroup_id: self._clipgroup(clipgroup_id)
-        self.clipgroup.__doc__ = self._clipgroup_class.__doc__  # set the docstring
+        """TODO: Implement this function"""
+        pass
 
     def __repr__(self):
-        repr_string = "The {} dataset\n".format(self.name)
-        repr_string += "-" * MAX_STR_LEN
-        repr_string += "\n\n\n"
-        repr_string += "Call the .cite method for bibtex citations.\n"
-        repr_string += "-" * MAX_STR_LEN
-        repr_string += "\n\n\n"
-        if self._clip_class is not None:
-            repr_string += self.clip.__doc__
-            repr_string += "-" * MAX_STR_LEN
-            repr_string += "\n"
-        if self._clipgroup_class is not None:
-            repr_string += self.clipgroup.__doc__
-            repr_string += "-" * MAX_STR_LEN
-            repr_string += "\n"
-
-        return repr_string
+        """TODO: Implement this function"""
+        pass
 
     @cached_property
     def _index(self):
-        if self.remote_index and not os.path.exists(self.index_path):
-            raise FileNotFoundError(
-                "This dataset's index is not available locally. You may need to first run .download()"
-            )
-        with open(self.index_path) as fhandle:
-            index = json.load(fhandle)
-        return index
+        """TODO: Implement this function"""
+        pass
 
     @cached_property
     def _metadata(self):
-        return None
+        """TODO: Implement this function"""
+        pass
 
     @property
     def default_path(self):
@@ -187,8 +137,8 @@ class Dataset(object):
             str: Local path to the dataset
 
         """
-        sound_datasets_dir = os.path.join(os.getenv("HOME", "/tmp"), "sound_datasets")
-        return os.path.join(sound_datasets_dir, self.name)
+        """TODO: Implement this function"""
+        pass
 
     def _clip(self, clip_id):
         """Load a clip by clip_id.
@@ -202,16 +152,8 @@ class Dataset(object):
            Clip: a Clip object
 
         """
-        if self._clip_class is None:
-            raise AttributeError("This dataset does not have clips")
-        else:
-            return self._clip_class(
-                clip_id,
-                self.data_home,
-                self.name,
-                self._index,
-                lambda: self._metadata,
-            )
+        """TODO: Implement this function"""
+        pass
 
     def _clipgroup(self, clipgroup_id):
         """Load a clipgroup by clipgroup_id.
@@ -225,17 +167,8 @@ class Dataset(object):
             ClipGroup: an instance of this dataset's ClipGroup object
 
         """
-        if self._clipgroup_class is None:
-            raise AttributeError("This dataset does not have clipgroups")
-        else:
-            return self._clipgroup_class(
-                clipgroup_id,
-                self.data_home,
-                self.name,
-                self._index,
-                self._clip_class,
-                lambda: self._metadata,
-            )
+        """TODO: Implement this function"""
+        pass
 
     def load_clips(self):
         """Load all clips in the dataset
@@ -248,7 +181,8 @@ class Dataset(object):
             NotImplementedError: If the dataset does not support Clips
 
         """
-        return {clip_id: self.clip(clip_id) for clip_id in self.clip_ids}
+        """TODO: Implement this function"""
+        pass
 
     def load_clipgroups(self):
         """Load all clipgroups in the dataset
@@ -261,10 +195,8 @@ class Dataset(object):
             NotImplementedError: If the dataset does not support Clipgroups
 
         """
-        return {
-            clipgroup_id: self.clipgroup(clipgroup_id)
-            for clipgroup_id in self.clipgroup_ids
-        }
+        """TODO: Implement this function"""
+        pass
 
     def choice_clip(self):
         """Choose a random clip
@@ -273,7 +205,8 @@ class Dataset(object):
             Clip: a Clip object instantiated by a random clip_id
 
         """
-        return self.clip(random.choice(self.clip_ids))
+        """TODO: Implement this function"""
+        pass
 
     def choice_clipgroup(self):
         """Choose a random clipgroup
@@ -282,24 +215,25 @@ class Dataset(object):
             Clipgroup: a Clipgroup object instantiated by a random clipgroup_id
 
         """
-        return self.clipgroup(random.choice(self.clipgroup_ids))
+        """TODO: Implement this function"""
+        pass
 
     def cite(self):
         """
         Print the reference
         """
-        print("========== BibTeX ==========")
-        print(self.bibtex)
+        """TODO: Implement this function"""
+        pass
 
     def license(self):
         """
         Print the license
         """
-        print("========== License ==========")
-        print(self._license_info)
-        print(DISCLAIMER)
+        """TODO: Implement this function"""
+        pass
 
-    def download(self, partial_download=None, force_overwrite=False, cleanup=False):
+    def download(self, partial_download=None, force_overwrite=False,
+        cleanup=False):
         """Download data to `save_dir` and optionally print a message.
 
         Args:
@@ -316,14 +250,8 @@ class Dataset(object):
             IOError: if a downloaded file's checksum is different from expected
 
         """
-        download_utils.downloader(
-            self.data_home,
-            remotes=self.remotes,
-            partial_download=partial_download,
-            info_message=self._download_info,
-            force_overwrite=force_overwrite,
-            cleanup=cleanup,
-        )
+        """TODO: Implement this function"""
+        pass
 
     @cached_property
     def clip_ids(self):
@@ -333,9 +261,8 @@ class Dataset(object):
             list: A list of clip ids
 
         """
-        if "clips" not in self._index:
-            raise AttributeError("This dataset does not have clips")
-        return list(self._index["clips"].keys())
+        """TODO: Implement this function"""
+        pass
 
     @cached_property
     def clipgroup_ids(self):
@@ -345,9 +272,8 @@ class Dataset(object):
             list: A list of clip ids
 
         """
-        if "clipgroups" not in self._index:
-            raise AttributeError("This dataset does not have clipgroups")
-        return list(self._index["clipgroups"].keys())
+        """TODO: Implement this function"""
+        pass
 
     def validate(self, verbose=True):
         """Validate if the stored dataset is a valid version
@@ -360,13 +286,9 @@ class Dataset(object):
             * list - files which have an invalid checksum
 
         """
-        missing_files, invalid_checksums = validate.validator(
-            self._index, self.data_home, verbose=verbose
-        )
-        return missing_files, invalid_checksums
-
-
-class Clip(object):
+        """TODO: Implement this function"""
+        pass
+class Clip():
     """Clip base class
 
     See the docs for each dataset loader's Clip class for details
@@ -658,6 +580,5 @@ class ClipGroup(Clip):
             np.ndarray: mixture audio with shape (n_samples, n_channels)
 
         """
-        clips = list(self.clips.keys())
-        assert len(clips) > 0
-        return self.get_target(clips)
+        """TODO: Implement this function"""
+        pass
